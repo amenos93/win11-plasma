@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Windows 11
+Description=Windows 11 sign-in screen (pictures from the user's own Windows 11 ISO)
+Author=win11-plasma
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

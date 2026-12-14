@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "win11-plasma" }],
+        "Category": "Application Launchers",
+        "Description": "Windows 11 style Start, Search and Task view buttons with a Windows 11 Start menu",
+        "Icon": "start-here",
+        "Id": "org.local.win11start",
+        "License": "GPL-3.0-or-later",
+        "Name": "Windows 11 Start",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

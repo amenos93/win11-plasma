@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "win11-plasma" }],
+        "Category": "Windows and Tasks",
+        "Description": "Thin Windows 11 style 'Show desktop' strip at the end of the taskbar",
+        "Icon": "user-desktop",
+        "Id": "org.local.win11showdesktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Windows 11 Show Desktop",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

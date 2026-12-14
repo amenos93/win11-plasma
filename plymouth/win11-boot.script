@@ -1,0 +1,77 @@
+# Windows 11 boot screen for Plymouth
+# STYLE "ring": progress ring of the Windows 11 build on the ISO; "dots": classic spinning dots
+STYLE = "ring";
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+ox = Window.GetX();
+oy = Window.GetY();
+scale = sh / 1080;                      # artwork is made for 1080p
+
+fun scaled(img) {
+    if (scale == 1) return img;
+    return img.Scale(Math.Int(img.GetWidth() * scale), Math.Int(img.GetHeight() * scale));
+}
+
+# ---- spinner frames
+if (STYLE == "dots") { NFRAMES = @DOTS@; prefix = "dots-"; }
+else { NFRAMES = @RING@; prefix = "ring-"; }
+for (i = 0; i < NFRAMES; i++) frames[i] = scaled(Image(prefix + i + ".png"));
+fw = frames[0].GetWidth();
+fh = frames[0].GetHeight();
+
+mode = Plymouth.GetMode();
+shutting_down = (mode == "shutdown" || mode == "reboot");
+
+spinner = Sprite(frames[0]);
+spinner.SetZ(5);
+
+if (shutting_down) {
+    # blurred lock-screen picture, spinner + "Shutting down" / "Restarting" in the middle
+    bg = Sprite(Image("shutdown.png").Scale(sw, sh));
+    bg.SetPosition(ox, oy, 0);
+    if (mode == "reboot") label_img = scaled(Image("text-reboot.png"));
+    else label_img = scaled(Image("text-shutdown.png"));
+    label = Sprite(label_img);
+    gap = Math.Int(16 * scale);
+    total = fw + gap + label_img.GetWidth();
+    lx = ox + Math.Int((sw - total) / 2);
+    cy = oy + Math.Int(sh / 2);
+    spinner.SetPosition(lx, cy - Math.Int(fh / 2), 5);
+    label.SetPosition(lx + fw + gap, cy - Math.Int(label_img.GetHeight() / 2), 5);
+} else {
+    logo_img = scaled(Image("logo.png"));
+    logo = Sprite(logo_img);
+    logo.SetPosition(ox + Math.Int((sw - logo_img.GetWidth()) / 2), oy + Math.Int(sh * 0.40 - logo_img.GetHeight() / 2), 1);
+    spinner.SetPosition(ox + Math.Int((sw - fw) / 2), oy + Math.Int(sh * 0.735 - fh / 2), 5);
+}
+
+frame = 0;
+fun refresh_cb() {
+    frame = (frame + 1) % NFRAMES;
+    spinner.SetImage(frames[frame]);
+}
+Plymouth.SetRefreshFunction(refresh_cb);
+
+# ---- password prompt (only used if a disk is ever encrypted)
+fun display_password_cb(prompt, bullets) {
+    s = prompt + ": ";
+    for (i = 0; i < bullets; i++) s += "*";
+    pw_sprite = Sprite(Image.Text(s, 1, 1, 1));
+    pw_sprite.SetPosition(ox + Math.Int((sw - pw_sprite.GetImage().GetWidth()) / 2), oy + Math.Int(sh * 0.735), 10);
+    spinner.SetOpacity(0);
+}
+fun display_normal_cb() {
+    pw_sprite = NULL;
+    spinner.SetOpacity(1);
+}
+fun message_cb(text) {
+    msg_sprite = Sprite(Image.Text(text, 0.8, 0.8, 0.8));
+    msg_sprite.SetPosition(ox + 10, oy + sh - 30, 10);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_cb);
+Plymouth.SetDisplayNormalFunction(display_normal_cb);
+Plymouth.SetMessageFunction(message_cb);

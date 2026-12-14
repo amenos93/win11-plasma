@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "win11-plasma" }],
+        "Description": "Windows 11 'Welcome' splash after sign-in (pictures from the user's own Windows 11 ISO)",
+        "Id": "org.local.win11.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Windows 11 Welcome",
+        "Version": "1.0"
+    },
+    "X-KDE-fallbackPackage": "org.kde.breeze.desktop",
+    "X-Plasma-APIVersion": "2"
+}

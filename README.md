@@ -2,6 +2,8 @@
 
 Turn a KDE Plasma 6 desktop into Windows 11 (light), **from the boot screen to the shutdown screen**, with one command.
 
+![Windows 11 Start menu on KDE Plasma](docs/screenshots/start-menu.png)
+
 | | |
 |---|---|
 | **Boot screen** | The Windows logo with the spinning progress ring of your Windows 11 build (Plymouth) |
@@ -18,6 +20,18 @@ Turn a KDE Plasma 6 desktop into Windows 11 (light), **from the boot screen to t
 | **Shortcuts** | Win+E files, Win+I settings, Win+R run, Win+Tab task view, Win+Up/Down maximise/minimise, Win+Shift+S snip (keep yours with `--no-shortcuts`) |
 
 > **No Microsoft files are included.** Fonts, sounds, cursors, icons, pictures and the Windows logo are taken from **your own Windows 11 disc image** (`.iso`) on your own computer when you install. You need a Windows 11 image you are licensed to use. Download one from Microsoft: <https://www.microsoft.com/software-download/windows11> ("Download Windows 11 Disk Image (ISO)").
+
+## Screenshots
+
+| Desktop and taskbar | Folders |
+|---|---|
+| ![Desktop with the Windows 11 taskbar](docs/screenshots/desktop.png) | ![A folder with Windows 11 icons](docs/screenshots/folders.png) |
+
+| Boot screen | Sign-in screen | Welcome |
+|---|---|---|
+| ![Boot screen](docs/screenshots/boot.png) | ![Sign-in screen](docs/screenshots/sign-in.png) | ![Welcome screen](docs/screenshots/welcome.png) |
+| **Lock screen** | **Shutting down** | |
+| ![Lock screen](docs/screenshots/lock-screen.png) | ![Shutting down](docs/screenshots/shutdown.png) | |
 
 ## Install
 
